@@ -6,6 +6,15 @@ All notable changes to `phil/accounting-export-bundle` will be documented in thi
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.2-alpha - 2026-12-18
+
+### Changed
+
+- Requires `phil/ddd-bundle` 0.5 and `phil/ddd` 0.1, the shared vocabulary of the bundles with a Domain layer.
+  `InvalidEntry` implements `Phil\Ddd\Exception\DomainError`: an application catches it with the other errors of the
+  domain in a single `catch`.
+- Requires `phil/commerce-bundle` 0.6, the minor version released with it, and no earlier one.
+
 ## 0.1.1-alpha - 2026-12-16
 
 ### Changed
