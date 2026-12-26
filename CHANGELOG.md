@@ -6,6 +6,17 @@ All notable changes to `phil/accounting-export-bundle` will be documented in thi
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.3-alpha - 2026-12-26
+
+### Security
+
+- A CSV cell that starts with a line feed, or with one of the signs `=`, `+`, `-` and `@` in full width, which some
+  spreadsheets read as the ASCII ones, is written after an apostrophe too: it could run as a formula.
+
+### Changed
+
+- Accepts `phil/commerce-bundle` 0.7, the minor version its main branch opens, as well as 0.6.
+
 ## 0.1.2-alpha - 2026-12-18
 
 ### Changed
