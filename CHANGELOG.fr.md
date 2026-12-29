@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0f4649ca2d6c5803a20cfdb1b2e0a5eca0d18a7e9b22265330ae0eea04f654ec -->
+<!-- phil-dev source-sha256=8a73a0a82fbddb8741d2063a10c1d4bc35765aefcd22772841e8b92cbd86ab89 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/accounting-export-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-29
+
+### Sécurité
+
+- Demande `phil/commerce-bundle` 0.8, et n'accepte plus les versions antérieures, où MySQL et MariaDB prenaient l'une pour
+  l'autre deux commandes dont les numéros diffèrent par la casse. Exécutez sa migration sur MySQL et MariaDB.
+
+### Modifié
+
+- Accepte `phil/ddd-bundle` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.
+- `JournalEntry::of()` refuse une référence vide ou qui contient un caractère de contrôle : un saut de ligne aurait
+  cassé les journaux Ledger et Beancount.
+
+### Corrigé
+
+- Un versement donné deux fois par sa source est refusé, avec sa référence : il était écrit deux fois.
+- Les journaux Ledger et Beancount écrivent la référence de chaque écriture, en métadonnée `entry`. Le texte exporté
+  change : un import qui le compare voit une ligne de plus par écriture.
 
 ## 0.1.3-alpha - 2026-12-26
 

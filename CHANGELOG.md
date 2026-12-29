@@ -6,6 +6,25 @@ All notable changes to `phil/accounting-export-bundle` will be documented in thi
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.4-alpha - 2026-12-29
+
+### Security
+
+- Requires `phil/commerce-bundle` 0.8, and no longer accepts the versions before it, where MySQL and MariaDB took two
+  orders whose numbers differ by case for one. Run its migration on MySQL and MariaDB.
+
+### Changed
+
+- Accepts `phil/ddd-bundle` 0.6, the minor version its main branch opens, as well as 0.5.
+- `JournalEntry::of()` refuses a reference that is empty or holds a control character: a line break would have broken
+  the Ledger and Beancount journals.
+
+### Fixed
+
+- A payout given twice by its source is refused, naming its reference: it was written twice.
+- The Ledger and Beancount journals write each entry's reference, as `entry` metadata. The text they export changes: an
+  import that compares it sees one more line per entry.
+
 ## 0.1.3-alpha - 2026-12-26
 
 ### Security
